@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Velori – Ihr Microsoft 365 endlich automatisiert</title>
+  <meta name="description" content="Wir bauen KI-gestützte Workflows auf Ihrer bestehenden Microsoft-Infrastruktur. Messbarer ROI in 90 Tagen. Für den deutschen Mittelstand.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://velori.de/de/">
+  <meta property="og:title"       content="Velori – Ihr Microsoft 365 endlich automatisiert">
+  <meta property="og:description" content="KI-gestützte Workflows auf Ihrer bestehenden Microsoft-Infrastruktur. Messbarer ROI in 90 Tagen.">
+  <meta property="og:locale"      content="de_DE">
+  <meta property="og:image"       content="https://velori.de/assets/img/og-velori.jpg">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Velori – Ihr Microsoft 365 endlich automatisiert">
+  <meta name="twitter:description" content="KI-gestützte Workflows. Messbarer ROI in 90 Tagen.">
+
+  <link rel="canonical"    href="https://velori.de/de/">
+  <link rel="alternate" hreflang="de"        href="https://velori.de/de/">
+  <link rel="alternate" hreflang="en"        href="https://velori.de/en/">
+  <link rel="alternate" hreflang="x-default" href="https://velori.de/de/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"  href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Velori",
+    "url": "https://velori.de",
+    "description": "KI-gestützte Workflow-Automatisierung auf Microsoft 365 für den deutschen Mittelstand.",
+    "areaServed": ["DE", "AT", "CH"],
+    "serviceType": "Microsoft 365 Automatisierung",
+    "knowsLanguage": ["de", "en"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "hallo@velori.de",
+      "contactType": "customer service",
+      "availableLanguage": ["German", "English"]
+    }
+  }
+  </script>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+       ═══════════════════════════════════════════════════════════ -->
+  <style>
+    /* ── Hero ──────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      /* Bleed behind fixed transparent header */
+      margin-top: calc(-1 * var(--header-height));
+      padding-top: calc(var(--header-height) + clamp(4rem, 8vw, 7rem));
+      padding-bottom: clamp(4rem, 6vw, 6rem);
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Radial vignette — makes headline pop on canvas */
+    .hero__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 70% 70% at 50% 40%,
+        transparent 0%,
+        rgba(8, 11, 16, 0.55) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Bottom fade into next section */
+    .hero__fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent, var(--color-void));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero__eyebrow {
+      animation: fade-in-up 0.6s var(--ease-decel) 0.1s both;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero__headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      max-width: 26ch;
+      margin-bottom: var(--space-6);
+      animation: fade-in-up 0.8s var(--ease-decel) 0.25s both;
+      text-wrap: balance;
+    }
+
+    .hero__headline .text-shimmer {
+      font-style: italic;
+    }
+
+    /* Hero buttons: step down from --lg to keep headline dominant */
+    .hero__actions .btn--lg {
+      padding: 0.9rem 1.875rem;
+      font-size: var(--text-sm);
+    }
+
+    .hero__sub {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      max-width: 52ch;
+      margin-bottom: var(--space-10);
+      animation: fade-in-up 0.8s var(--ease-decel) 0.4s both;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fade-in-up 0.8s var(--ease-decel) 0.55s both;
+    }
+
+    .hero__trust {
+      position: relative;
+      z-index: 3;
+      margin-top: clamp(3.5rem, 6vw, 5rem);
+      animation: fade-in 1s var(--ease-decel) 0.8s both;
+    }
+
+    .hero__trust-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .hero__trust-label {
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      opacity: 0.5;
+    }
+
+    @keyframes icon-neon {
+      0%, 100% {
+        filter: drop-shadow(0 0 1px rgba(59, 130, 246, 0.15));
+        opacity: 0.3;
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 2px rgba(59, 130, 246, 1))
+          drop-shadow(0 0 6px rgba(59, 130, 246, 0.9))
+          drop-shadow(0 0 14px rgba(96, 165, 250, 0.6))
+          drop-shadow(0 0 24px rgba(6, 182, 212, 0.3));
+        opacity: 1;
+      }
+    }
+
+    .trust-bar .badge svg {
+      animation: icon-neon 2.5s ease-in-out infinite;
+    }
+
+    /* Override inline opacity="0.6" on SVG shapes */
+    .trust-bar .badge svg path,
+    .trust-bar .badge svg circle,
+    .trust-bar .badge svg rect {
+      opacity: 1;
+    }
+
+    /* ── Problem / Solution ─────────────────────────────────── */
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .ps-problem {
+      position: relative;
+      padding-right: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .ps-problem::after {
+      content: '';
+      position: absolute;
+      top: 10%;
+      right: 0;
+      width: 1px;
+      height: 80%;
+      background: linear-gradient(to bottom,
+        transparent,
+        var(--color-border) 30%,
+        var(--color-border) 70%,
+        transparent
+      );
+    }
+
+    .ps-problem__quote {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: var(--space-6);
+    }
+
+    .ps-problem__quote em {
+      font-style: normal;
+      color: var(--color-gold);
+    }
+
+    .ps-solution {
+      padding-left: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .ps-solution__text {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      max-width: 44ch;
+    }
+
+    .ps-solution__text strong {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      margin-top: var(--space-10);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat__number {
+      /* override: counter numbers get glow-pulse-text */
+      animation: none;
+    }
+
+    /* ── Step cards ─────────────────────────────────────────── */
+    .step__body {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      margin-top: var(--space-3);
+    }
+
+    /* ── Services preview ───────────────────────────────────── */
+    .services-scroll {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-4);
+      position: relative;
+    }
+
+    .service-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+      transition:
+        transform var(--dur-base) var(--ease-standard),
+        border-color var(--dur-base) var(--ease-standard),
+        box-shadow var(--dur-base) var(--ease-standard);
+      overflow: visible;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(59, 130, 246, 0.18),
+        transparent
+      );
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-standard);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.25);
+      box-shadow: var(--shadow-lg), 0 0 36px rgba(59, 130, 246, 0.06);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card--featured {
+      border-color: var(--color-gold);
+      box-shadow: var(--shadow-gold);
+      background: linear-gradient(
+        160deg,
+        rgba(59, 130, 246, 0.05) 0%,
+        var(--color-surface) 55%
+      );
+    }
+
+    .service-card--featured::before { opacity: 0.6; }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-gold);
+      color: var(--color-void);
+      font-size: 0.6rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .service-card__tag {
+      font-size: 0.625rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      line-height: 1;
+    }
+
+    .service-card--featured .service-card__tag {
+      color: var(--color-gold);
+    }
+
+    .service-card__name {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .service-card__desc {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .service-card__price {
+      font-family: var(--font-mono);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-gold);
+      line-height: 1;
+    }
+
+    .service-card__price-note {
+      font-size: var(--text-xs);
+      font-family: var(--font-sans);
+      color: var(--color-text-muted);
+      font-weight: 400;
+      margin-top: var(--space-1);
+      display: block;
+    }
+
+    .service-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-gold);
+      transition: gap var(--dur-fast) var(--ease-standard),
+                  color var(--dur-fast) var(--ease-standard);
+      margin-top: var(--space-1);
+    }
+
+    .service-card:hover .service-card__cta { gap: 8px; }
+
+    /* ── Feature / Differentiator cards ─────────────────────── */
+    .feature-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform var(--dur-base) var(--ease-standard),
+        border-color var(--dur-base) var(--ease-standard),
+        box-shadow var(--dur-base) var(--ease-standard);
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent, rgba(59, 130, 246, 0.22), transparent
+      );
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-standard);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.22);
+      box-shadow: var(--shadow-lg), 0 0 28px rgba(59, 130, 246, 0.05);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card__icon {
+      width: 40px;
+      height: 40px;
+      color: var(--color-gold);
+      margin-bottom: var(--space-5);
+    }
+
+    .feature-card__title {
+      font-size: var(--text-base);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-2);
+    }
+
+    .feature-card__desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      max-width: none;
+    }
+
+    /* ── CTA Banner ──────────────────────────────────────────── */
+    .cta-banner {
+      background: var(--color-surface);
+      text-align: center;
+    }
+
+    .cta-banner__headline {
+      max-width: 22ch;
+      margin-inline: auto;
+      margin-bottom: var(--space-8);
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .services-scroll {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .ps-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+      }
+
+      .ps-problem::after { display: none; }
+      .ps-problem { padding-right: 0; }
+      .ps-solution { padding-left: 0; }
+
+      .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+      }
+
+      .services-scroll {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero__headline { max-width: 100%; }
+
+      .hero__actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 340px;
+      }
+      .hero__actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .services-scroll {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: var(--space-3);
+        padding-bottom: var(--space-3);
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .services-scroll::-webkit-scrollbar { display: none; }
+      .service-card {
+        scroll-snap-align: start;
+        min-width: 220px;
+        flex-shrink: 0;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: none;
+        padding-top: 0;
+      }
+      .stat {
+        padding-block: var(--space-5);
+        border-top: 1px solid var(--color-border);
+      }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       DESIGN ENHANCEMENTS
+       ════════════════════════════════════════════════════════════ */
+
+    .hero { overflow: hidden; }
+
+    /* ── Hero eyebrow: decorative left rule ─────────────────── */
+    .hero__eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+      margin-right: 10px;
+      vertical-align: middle;
+      opacity: 0.5;
+    }
+
+    /* ── Hero headline: soft ambient glow ───────────────────── */
+    .hero__headline {
+      text-shadow: 0 0 60px rgba(59, 130, 246, 0.08);
+    }
+
+    /* ── Problem quote: gradient left border ────────────────── */
+    .ps-problem__quote {
+      border-left: 2px solid transparent;
+      background-image: linear-gradient(var(--color-surface), var(--color-surface)),
+                        linear-gradient(to bottom, var(--color-blue), var(--color-cyan));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      padding-left: var(--space-6);
+    }
+
+    /* ── Stat numbers: gradient underline bar ───────────────── */
+    .stat__number {
+      display: block;
+      position: relative;
+    }
+    .stat__number::after {
+      content: '';
+      display: block;
+      height: 2px;
+      width: 2.5rem;
+      margin: 0.5rem auto 0;
+      background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+      border-radius: 2px;
+      opacity: 0.7;
+    }
+
+    /* ── Hide prices on homepage — shown on pricing page only ── */
+    .service-card__price,
+    .service-card__price-note { display: none; }
+
+    /* ── Give badge space above the card ────────────────────── */
+    .services-scroll { padding-top: 20px; }
+
+    /* ── Featured service card: subtle shimmer sweep ────────── */
+    @keyframes shimmer-sweep {
+      0%   { transform: translateX(-120%) skewX(-12deg); }
+      100% { transform: translateX(350%)  skewX(-12deg); }
+    }
+    /* Note: overflow:visible keeps the popular-badge visible above the card */
+    .service-card--featured::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgba(96, 165, 250, 0.07) 50%,
+        rgba(6, 182, 212, 0.05) 57%,
+        transparent 70%
+      );
+      animation: shimmer-sweep 5s ease-in-out 1.5s infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Feature cards: icon glow on hover ──────────────────── */
+    .feature-card__icon {
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+    .feature-card:hover .feature-card__icon {
+      filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.65));
+      transform: scale(1.08);
+    }
+
+    /* ── Step cards: icon glow on hover ─────────────────────── */
+    .step__icon {
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+    .step:hover .step__icon {
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+      transform: scale(1.1);
+    }
+
+    /* ── CTA banner: inner radial glow ──────────────────────── */
+    .cta-banner {
+      box-shadow: inset 0 0 120px rgba(59, 130, 246, 0.06),
+                  inset 0 1px 0 rgba(59, 130, 246, 0.12);
+    }
+
+    /* ── Service cards: sharper hover lift ──────────────────── */
+    .service-card:hover {
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5),
+                  0 0 32px rgba(59, 130, 246, 0.08);
+    }
+
+    /* ── Hero grid: brighter blue dots ──────────────────────── */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+  <!-- ============================================================
+       HEADER — copy to every DE page, set aria-current="page" on active link
+       ============================================================ -->
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="index.html" class="logo" aria-label="Velori – Zur Startseite">
+        <span class="logo__wordmark">velori</span>
+        <span class="logo__mark" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <ul class="nav__list" role="list">
+          <li><a href="index.html"      class="nav__link" aria-current="page">Startseite</a></li>
+          <li><a href="leistungen.html" class="nav__link">Leistungen</a></li>
+          <li><a href="ueber-uns.html"  class="nav__link">Über uns</a></li>
+          <li><a href="kontakt.html"    class="nav__link">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang-toggle" aria-label="Sprache wählen" role="navigation">
+          <a href="index.html" class="active" data-lang="de" aria-label="Deutsch (aktiv)" aria-current="true">DE</a>
+          <span class="lang-toggle__sep" aria-hidden="true">|</span>
+          <a href="../en/index.html" data-lang="en" aria-label="Switch to English">EN</a>
+        </div>
+        <button class="hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav" type="button">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MOBILE NAV — copy to every DE page, set aria-current="page"
+       ============================================================ -->
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-label="Mobilnavigation" aria-modal="true" aria-hidden="true">
+    <nav aria-label="Mobilnavigation">
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="index.html"      class="mobile-nav__link" aria-current="page">Startseite</a></li>
+        <li><a href="leistungen.html" class="mobile-nav__link">Leistungen</a></li>
+        <li><a href="ueber-uns.html"  class="mobile-nav__link">Über uns</a></li>
+        <li><a href="kontakt.html"    class="mobile-nav__link">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav__footer">
+      <div class="lang-toggle">
+        <a href="index.html" class="active" data-lang="de">DE</a>
+        <span class="lang-toggle__sep" aria-hidden="true">|</span>
+        <a href="../en/index.html" data-lang="en">EN</a>
+      </div>
+      <a href="kontakt.html" class="btn btn--primary btn--sm">Beratung buchen</a>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main">
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 1 — HERO
+         ══════════════════════════════════════════════════════════ -->
+    <section id="hero" class="hero has-cursor-glow" aria-label="Startseite Intro">
+      <!-- Animated canvas background -->
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <!-- CSS grid overlay -->
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <!-- Radial vignette for text legibility -->
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <!-- Bottom section fade -->
+      <div class="hero__fade" aria-hidden="true"></div>
+
+      <!-- Content -->
+      <div class="container hero__content">
+        <!-- Eyebrow -->
+        <span class="eyebrow hero__eyebrow">Microsoft 365 Automatisierung · DACH Mittelstand</span>
+
+        <!-- Headline -->
+        <h1 class="hero__headline">
+          Ihr Microsoft&nbsp;365&nbsp;—
+          <span class="text-shimmer">endlich&nbsp;automatisiert.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="hero__sub">
+          Wir bauen KI-gestützte Workflows auf Ihrer bestehenden
+          Microsoft-Infrastruktur. Messbarer ROI in 90&nbsp;Tagen.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero__actions">
+          <a href="kontakt.html" class="btn btn--primary btn--lg">
+            Kostenlose Erstberatung buchen
+          </a>
+          <a href="leistungen.html" class="btn btn--ghost btn--lg">
+            Pakete &amp; Preise ansehen
+          </a>
+        </div>
+      </div>
+
+      <!-- Trust bar -->
+      <div class="container hero__trust">
+        <div class="hero__trust-inner">
+          <p class="hero__trust-label">Vertrauen &amp; Compliance</p>
+          <div class="trust-bar" role="list" aria-label="Zertifizierungen und Standards">
+            <span class="badge" role="listitem">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1L7.5 4.5H11L8.25 6.75L9.25 10.5L6 8.5L2.75 10.5L3.75 6.75L1 4.5H4.5L6 1Z" fill="currentColor" opacity="0.6"/></svg>
+              Microsoft Partner
+            </span>
+            <span class="badge" role="listitem">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1L9 3V6C9 8 7.5 9.5 6 10.5C4.5 9.5 3 8 3 6V3L6 1Z" stroke="currentColor" stroke-width="1" fill="none" opacity="0.6"/></svg>
+              DSGVO-konform
+            </span>
+            <span class="badge" role="listitem">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1" opacity="0.6"/><path d="M4 6L5.5 7.5L8 4.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/></svg>
+              EU AI Act Ready
+            </span>
+            <span class="badge" role="listitem">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="9" height="7" rx="1" stroke="currentColor" stroke-width="1" opacity="0.6"/><path d="M4 5.5H8M4 7.5H6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.6"/></svg>
+              100% M365-nativ
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 2 — PROBLEM → SOLUTION
+         ══════════════════════════════════════════════════════════ -->
+    <section id="problem-loesung" class="section" aria-labelledby="ps-heading">
+      <div class="container">
+
+        <!-- Section label -->
+        <div class="animate-on-scroll">
+          <span class="eyebrow">Das Problem</span>
+        </div>
+
+        <div class="ps-grid">
+          <!-- Left: Problem -->
+          <div class="ps-problem animate-on-scroll">
+            <h2 id="ps-heading" class="ps-problem__quote">
+              Die meisten Unternehmen nutzen weniger als
+              <em>20%</em> des Automatisierungspotenzials
+              ihrer Microsoft-365-Lizenz.
+            </h2>
+            <p class="text-sm text-muted" style="max-width: 38ch; line-height: 1.75;">
+              Sie bezahlen jeden Monat für eine der mächtigsten
+              Automatisierungsplattformen der Welt — und lassen
+              80% davon ungenutzt.
+            </p>
+          </div>
+
+          <!-- Right: Solution + stats -->
+          <div class="ps-solution animate-on-scroll" style="transition-delay: 150ms;">
+            <span class="eyebrow" style="margin-bottom: var(--space-4);">Die Lösung</span>
+            <h3 class="text-2xl" style="margin-bottom: var(--space-5);">
+              Velori schaltet die verbleibenden&nbsp;80% frei.
+            </h3>
+            <p class="ps-solution__text">
+              Mit <strong>Power Automate</strong>, <strong>Copilot Studio</strong>
+              und <strong>KI-Agenten</strong> bauen wir maßgeschneiderte
+              Automatisierungen direkt auf Ihrer bestehenden
+              Microsoft-365-Infrastruktur — ohne zusätzliche
+              Software-Lizenzen.
+            </p>
+
+            <!-- Stat counters -->
+            <div class="stats-row stagger-children">
+              <div class="stat">
+                <span
+                  class="stat__number gradient-text"
+                  data-counter="90"
+                  data-counter-suffix=""
+                  data-counter-duration="1600"
+                  aria-label="90 Tage">90</span>
+                <span class="stat__label">Tage bis zum ROI</span>
+                <span class="stat__sublabel">Garantiert</span>
+              </div>
+              <div class="stat">
+                <span
+                  class="stat__number gradient-text"
+                  data-counter="80"
+                  data-counter-suffix="%"
+                  data-counter-duration="1800"
+                  aria-label="80 Prozent">80%</span>
+                <span class="stat__label">ungenutztes Potenzial</span>
+                <span class="stat__sublabel">Ø M365-Nutzung</span>
+              </div>
+              <div class="stat">
+                <span
+                  class="stat__number gradient-text"
+                  data-counter="0"
+                  data-counter-suffix=""
+                  data-counter-duration="800"
+                  aria-label="0 zusätzliche Lizenzen">0</span>
+                <span class="stat__label">zusätzliche Lizenzen</span>
+                <span class="stat__sublabel">100% M365-nativ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider divider--section" role="presentation"></div>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 3 — HOW WE WORK
+         ══════════════════════════════════════════════════════════ -->
+    <section id="wie-wir-arbeiten" class="section" aria-labelledby="process-heading">
+      <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading animate-on-scroll" style="max-width: 640px;">
+          <span class="eyebrow">Unser Prozess</span>
+          <h2 id="process-heading" class="text-4xl" style="margin-bottom: var(--space-4);">
+            Drei Schritte zur Automatisierungsmaschine.
+          </h2>
+          <p class="text-muted" style="font-size: var(--text-lg); max-width: 52ch;">
+            Kein langer Vorlauf. Kein Experiment. Ein erprobter
+            Prozess mit messbarem Ergebnis.
+          </p>
+        </div>
+
+        <!-- Steps -->
+        <div class="steps-grid stagger-children">
+
+          <!-- Step 1 -->
+          <article class="step">
+            <p class="step__number">01</p>
+            <div class="step__icon" aria-hidden="true">
+              <!-- Magnifying glass -->
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="17" cy="17" r="10" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M25 25 L34 34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="step__title">Analyse</h3>
+            <p class="step__body">
+              Wir prüfen Ihre M365-Umgebung und identifizieren die
+              Automatisierungspotenziale mit dem größten ROI. Ergebnis:
+              eine priorisierte Roadmap in einer Woche.
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step">
+            <p class="step__number">02</p>
+            <div class="step__icon" aria-hidden="true">
+              <!-- Code brackets -->
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M15 10 L7 20 L15 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25 10 L33 20 L25 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 8 L18 32" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+              </svg>
+            </div>
+            <h3 class="step__title">Umsetzung</h3>
+            <p class="step__body">
+              Wir bauen und deployen Workflows in 4–8-wöchigen Sprints.
+              Sie sehen Ergebnisse noch während des Projekts — nicht erst
+              am Ende.
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="step">
+            <p class="step__number">03</p>
+            <div class="step__icon" aria-hidden="true">
+              <!-- Infinity loop -->
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 20 C17 14 11 10 6 14 A7 7 0 0 0 6 26 C11 30 17 26 20 20 C23 14 29 10 34 14 A7 7 0 0 1 34 26 C29 30 23 26 20 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <h3 class="step__title">Betrieb</h3>
+            <p class="step__body">
+              Wir überwachen, optimieren und skalieren Ihre
+              Automatisierungen als Managed Service — damit der ROI
+              dauerhaft wächst.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider divider--section" role="presentation"></div>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 4 — SERVICES OVERVIEW
+         ══════════════════════════════════════════════════════════ -->
+    <section id="leistungen" class="section" aria-labelledby="services-heading">
+      <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading animate-on-scroll" style="max-width: 640px; margin-bottom: clamp(2rem, 4vw, 3.5rem);">
+          <span class="eyebrow">Leistungen &amp; Preise</span>
+          <h2 id="services-heading" class="text-4xl" style="margin-bottom: var(--space-4);">
+            Das richtige Paket für jede Phase.
+          </h2>
+          <p class="text-muted" style="max-width: 50ch;">
+            Transparente Festpreise. Kein Kleingedrucktes.
+            Wählen Sie den Einstieg, der zu Ihrem Unternehmen passt.
+          </p>
+        </div>
+
+        <!-- Cards -->
+        <div class="services-scroll stagger-children">
+
+          <!-- Card 1: AI Readiness Audit -->
+          <article class="service-card">
+            <span class="service-card__tag">Einstieg</span>
+            <h3 class="service-card__name">AI Readiness Audit</h3>
+            <p class="service-card__desc">
+              M365-Scan, Automatisierungspotenziale, priorisierte
+              Roadmap und Executive Summary.
+            </p>
+            <div>
+              <span class="service-card__price">€&thinsp;1.900</span>
+              <span class="service-card__price-note">1 Woche · Festpreis</span>
+            </div>
+            <a href="leistungen.html" class="service-card__cta" aria-label="Mehr über AI Readiness Audit erfahren">
+              Mehr erfahren
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <!-- Card 2: Quick Win Sprint -->
+          <article class="service-card">
+            <span class="service-card__tag">Schneller Erfolg</span>
+            <h3 class="service-card__name">Quick Win Sprint</h3>
+            <p class="service-card__desc">
+              1 vollständig automatisierter Workflow, Power Automate,
+              Testing &amp; Doku, 30 Tage Support.
+            </p>
+            <div>
+              <span class="service-card__price">€&thinsp;4.900</span>
+              <span class="service-card__price-note">4 Wochen · Festpreis</span>
+            </div>
+            <a href="leistungen.html" class="service-card__cta" aria-label="Mehr über Quick Win Sprint erfahren">
+              Mehr erfahren
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <!-- Card 3: Automation Launchpad (FEATURED) -->
+          <article class="service-card service-card--featured" aria-label="Empfohlenes Paket">
+            <span class="popular-badge" aria-label="Beliebtestes Paket">Beliebtestes Paket</span>
+            <span class="service-card__tag">Empfohlen</span>
+            <h3 class="service-card__name">Automation Launchpad</h3>
+            <p class="service-card__desc">
+              5 automatisierte Workflows, Copilot Studio Integration,
+              Mitarbeiter-Onboarding, 60 Tage Support &amp; ROI-Report.
+            </p>
+            <div>
+              <span class="service-card__price">€&thinsp;12.500</span>
+              <span class="service-card__price-note">6–8 Wochen · Festpreis</span>
+            </div>
+            <a href="leistungen.html" class="service-card__cta" aria-label="Mehr über Automation Launchpad erfahren">
+              Mehr erfahren
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <!-- Card 4: Copilot Transformation -->
+          <article class="service-card">
+            <span class="service-card__tag">Enterprise</span>
+            <h3 class="service-card__name">Copilot Transformation</h3>
+            <p class="service-card__desc">
+              Vollständiger M365 Copilot-Rollout, KI-Agenten,
+              Change Management, Trainings, 90 Tage Managed Support.
+            </p>
+            <div>
+              <span class="service-card__price">€&thinsp;28.000</span>
+              <span class="service-card__price-note">12 Wochen · Festpreis</span>
+            </div>
+            <a href="leistungen.html" class="service-card__cta" aria-label="Mehr über Copilot Transformation erfahren">
+              Mehr erfahren
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <!-- Card 5: AI Operations Retainer -->
+          <article class="service-card">
+            <span class="service-card__tag">Managed Service</span>
+            <h3 class="service-card__name">AI Operations Retainer</h3>
+            <p class="service-card__desc">
+              Laufendes Monitoring, monatliche Optimierungssprints,
+              neue Workflow-Entwicklung, Priority Support.
+            </p>
+            <div>
+              <span class="service-card__price">ab&nbsp;€&thinsp;2.500</span>
+              <span class="service-card__price-note">pro Monat · laufend</span>
+            </div>
+            <a href="leistungen.html" class="service-card__cta" aria-label="Mehr über AI Operations Retainer erfahren">
+              Mehr erfahren
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+        </div><!-- /.services-scroll -->
+
+        <!-- See all link -->
+        <div class="animate-on-scroll" style="text-align: center; margin-top: var(--space-10);">
+          <a href="leistungen.html" class="btn btn--ghost">
+            Alle Pakete &amp; Preise ansehen
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider divider--section" role="presentation"></div>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 5 — DIFFERENTIATORS "WARUM VELORI?"
+         ══════════════════════════════════════════════════════════ -->
+    <section id="warum-velori" class="section" aria-labelledby="diff-heading">
+      <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading animate-on-scroll" style="text-align: center; margin-inline: auto; max-width: 600px; margin-bottom: clamp(2.5rem, 4vw, 4rem);">
+          <span class="eyebrow">Warum <span class="gradient-text">Velori?</span></span>
+          <h2 id="diff-heading" class="text-4xl" style="margin-bottom: var(--space-4);">
+            Gebaut für Ergebnisse.<br>Nicht für Demos.
+          </h2>
+          <p class="text-muted" style="max-width: 48ch; margin-inline: auto;">
+            Sechs Gründe, warum Mittelstandsunternehmen
+            im DACH-Raum auf Velori setzen.
+          </p>
+        </div>
+
+        <!-- 2×3 feature grid -->
+        <div class="grid grid-3 stagger-children" role="list">
+
+          <!-- 1 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="5" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="23" y="5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="5" y="23" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="23" y="23" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">100% Microsoft-nativ</h3>
+            <p class="feature-card__desc">
+              Kein Make.com, Zapier oder n8n. Wir bauen
+              ausschließlich auf dem, was Sie bereits besitzen —
+              Power Automate, Copilot Studio, Azure.
+            </p>
+          </article>
+
+          <!-- 2 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M8 14 L32 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M8 20 L26 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M8 26 L20 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="32" cy="26" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M29.5 26L31.2 27.7L34.5 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Transparente Festpreise</h3>
+            <p class="feature-card__desc">
+              Veröffentlichte Preise. Keine Überraschungsrechnungen.
+              Sie kennen die Kosten, bevor wir beginnen —
+              garantiert.
+            </p>
+          </article>
+
+          <!-- 3 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 5L33 10V20C33 27 27 32.5 20 35C13 32.5 7 27 7 20V10L20 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M14 20L18 24L26 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">90-Tage-ROI-Garantie</h3>
+            <p class="feature-card__desc">
+              Sehen Sie innerhalb von 90 Tagen keinen messbaren ROI,
+              arbeiten wir kostenlos weiter — so lange,
+              bis Sie ihn sehen.
+            </p>
+          </article>
+
+          <!-- 4 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 5L31 10V19C31 26 26 31 20 34C14 31 9 26 9 19V10L20 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M15 17H25M15 22H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="27" cy="28" r="6" fill="var(--color-void)" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M24.5 28L26.2 29.7L29.5 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">DSGVO &amp; EU AI Act</h3>
+            <p class="feature-card__desc">
+              Compliance ist kein Add-on. Sie ist in jeden
+              Workflow eingebaut — von Tag&nbsp;1 an,
+              ohne Aufpreis.
+            </p>
+          </article>
+
+          <!-- 5 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M20 7V11M20 29V33M7 20H11M29 20H33" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M11.1 11.1L13.9 13.9M26.1 26.1L28.9 28.9M28.9 11.1L26.1 13.9M13.9 26.1L11.1 28.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Managed Service</h3>
+            <p class="feature-card__desc">
+              Wir bauen und verschwinden nicht. Laufendes
+              Monitoring, Optimierung und Support — damit
+              Ihre Workflows dauerhaft performen.
+            </p>
+          </article>
+
+          <!-- 6 -->
+          <article class="feature-card" role="listitem">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <rect x="6" y="12" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M13 12V9C13 7.3 14.3 6 16 6H24C25.7 6 27 7.3 27 9V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M6 20H34" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.4"/>
+                <circle cx="20" cy="22" r="2" fill="currentColor" opacity="0.5"/>
+              </svg>
+            </div>
+            <h3 class="feature-card__title">Mittelstand-Fokus</h3>
+            <p class="feature-card__desc">
+              Entwickelt für Unternehmen mit 50–500 Mitarbeitern.
+              Nicht für DAX-Konzerne. Nicht für Start-ups.
+              Für Sie.
+            </p>
+          </article>
+
+        </div><!-- /.grid -->
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTION 6 — CTA BANNER
+         ══════════════════════════════════════════════════════════ -->
+    <section id="cta-banner" class="section cta-banner accent-line-top" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="animate-on-scroll">
+          <span class="eyebrow" style="display: block; text-align: center; margin-bottom: var(--space-5);">Bereit für den nächsten Schritt?</span>
+          <h2 id="cta-heading" class="text-4xl cta-banner__headline text-balance">
+            Bereit, Ihr Microsoft&nbsp;365 in eine
+            Automatisierungsmaschine zu verwandeln?
+          </h2>
+          <div style="display: flex; justify-content: center;">
+            <a href="kontakt.html" class="btn btn--primary btn--lg">
+              Kostenlose Erstberatung buchen
+            </a>
+          </div>
+          <p class="text-muted text-sm" style="text-align: center; margin-top: var(--space-5);">
+            20 Minuten. Keine Verpflichtung. Konkreter Mehrwert ab dem ersten Gespräch.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+  </main><!-- /#main -->
+
+
+  <!-- ============================================================
+       FOOTER — copy to every DE page
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo" aria-label="Velori – Zur Startseite">
+          <span class="logo__wordmark">velori</span>
+          <span class="logo__mark" aria-hidden="true"></span>
+        </a>
+        <p>KI-gestützte Workflows auf Ihrer bestehenden Microsoft&#8209;365&#8209;Infrastruktur — für Unternehmen mit 50–500 Mitarbeitern im DACH-Raum.</p>
+      </div>
+      <div>
+        <p class="footer__col-title">Navigation</p>
+        <ul class="footer__links" role="list">
+          <li><a href="index.html"      class="footer__link">Startseite</a></li>
+          <li><a href="leistungen.html" class="footer__link">Leistungen &amp; Preise</a></li>
+          <li><a href="ueber-uns.html"  class="footer__link">Über uns</a></li>
+          <li><a href="kontakt.html"    class="footer__link">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Rechtliches</p>
+        <ul class="footer__links" role="list">
+          <li><a href="impressum.html"             class="footer__link">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz" class="footer__link">Datenschutzerklärung</a></li>
+          <li><a href="impressum.html#cookies"     class="footer__link">Cookie-Richtlinie</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2026 Velori. Alle Rechte vorbehalten.</p>
+      <div class="flex items-center gap-4">
+        <span class="badge" aria-label="Standort: Deutschland">Made in Germany&nbsp;🇩🇪</span>
+        <div class="lang-toggle" aria-label="Sprache wählen">
+          <a href="index.html" class="active" data-lang="de">DE</a>
+          <span class="lang-toggle__sep" aria-hidden="true">|</span>
+          <a href="../en/index.html" data-lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="../assets/js/main.js"></script>
+
+  <!-- Hero Canvas Animation -->
+  <script>
+  (function () {
+    'use strict';
+
+    // Respect prefers-reduced-motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    let dpr = Math.min(window.devicePixelRatio || 1, 2); // cap at 2x for perf
+    let W, H;
+
+    // Particle system
+    const PARTICLE_COUNT = 52;
+    const MAX_DIST       = 150;  // max connection distance (logical px)
+    let particles        = [];
+    let rafId;
+
+    // Brand colours (match CSS tokens)
+    function rgba(r, g, b, a) { return `rgba(${r},${g},${b},${a})`; }
+    const C_BORDER = [26, 26, 62];
+    const C_GOLD   = [59, 130, 246];  // electric blue accent
+
+    function resize() {
+      W = canvas.offsetWidth;
+      H = canvas.offsetHeight;
+      canvas.width  = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+    }
+
+    function createParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          x:    Math.random() * W,
+          y:    Math.random() * H,
+          vx:   (Math.random() - 0.5) * 0.28,
+          vy:   (Math.random() - 0.5) * 0.28,
+          r:    Math.random() > 0.85 ? 2 : 1.3,
+          gold: Math.random() > 0.88,     // ~12% gold nodes
+        });
+      }
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx   = a.x - b.x;
+          const dy   = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < MAX_DIST) {
+            // Fade by distance; gold connection if either endpoint is gold
+            const t = 1 - dist / MAX_DIST;
+            const isGoldLine = a.gold && b.gold;
+            const opacity = isGoldLine ? t * 0.22 : t * 0.28;
+            const [r, g, b2] = isGoldLine ? C_GOLD : C_BORDER;
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = rgba(r, g, b2, opacity);
+            ctx.lineWidth   = isGoldLine ? 0.6 : 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw nodes
+      ctx.shadowBlur = 0;
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+        if (p.gold) {
+          ctx.fillStyle   = rgba(...C_GOLD, 0.55);
+          ctx.shadowColor = rgba(...C_GOLD, 0.9);
+          ctx.shadowBlur  = 7;
+        } else {
+          ctx.fillStyle  = rgba(...C_BORDER, 0.85);
+          ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      // Move particles
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Soft wrap (re-enter from opposite edge with a small offset)
+        if (p.x < -10) p.x = W + 10;
+        if (p.x > W + 10) p.x = -10;
+        if (p.y < -10) p.y = H + 10;
+        if (p.y > H + 10) p.y = -10;
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    // Pause when tab is hidden (save CPU)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+
+    // Handle resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        cancelAnimationFrame(rafId);
+        resize();
+        // Rescale existing particle positions to new dimensions
+        particles.forEach((p) => {
+          p.x = (p.x / (W || 1)) * canvas.offsetWidth;
+          p.y = (p.y / (H || 1)) * canvas.offsetHeight;
+        });
+        resize(); // second call gets new W/H
+        frame();
+      }, 150);
+    }, { passive: true });
+
+    // Boot
+    resize();
+    createParticles();
+    frame();
+  })();
+  </script>
+
+</body>
+</html>

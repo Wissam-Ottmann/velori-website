@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(python -c \":*)",
+      "mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+      "mcp__plugin_context-mode_context-mode__ctx_search",
+      "mcp__plugin_context-mode_context-mode__ctx_execute_file",
+      "mcp__plugin_context-mode_context-mode__ctx_stats",
+      "Bash(sed -i 's/rgba\\(201, 168, 76, 0.7\\)/rgba\\(59, 130, 246, 0.7\\)/g; s/rgba\\(201, 168, 76, 0.3\\)/rgba\\(59, 130, 246, 0.3\\)/g' 404.html)",
+      "Bash(sed -i 's/color: #c9a84c/color: #60a5fa/g' index.html)",
+      "mcp__plugin_context-mode_context-mode__ctx_execute",
+      "Bash(powershell.exe -Command \"gh auth status\" 2>&1)",
+      "Bash(powershell.exe -Command \"ls 'C:\\\\Program Files\\\\GitHub CLI' 2>null\" 2>&1)",
+      "Bash(powershell.exe -Command \"& 'C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe' auth status\" 2>&1)",
+      "Bash(powershell.exe -Command \"& 'C:\\\\Program Files\\\\GitHub CLI\\\\gh.exe' repo create velori-website --public --description 'Velori – Microsoft 365 Automation Agency Website' 2>&1\")"
+    ]
+  }
+}

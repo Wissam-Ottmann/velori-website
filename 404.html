@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 – Page not found · Seite nicht gefunden – Velori</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-page__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30, 36, 48, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 36, 48, 0.4) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .error-page__content {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+    }
+
+    .error-page__code {
+      font-size: clamp(6rem, 20vw, 12rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: transparent;
+      background: linear-gradient(135deg, var(--color-border) 0%, var(--color-surface-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      margin-bottom: 0;
+      font-family: 'JetBrains Mono', monospace;
+      user-select: none;
+    }
+
+    .error-page__dot {
+      display: inline-block;
+      width: 0.18em;
+      height: 0.18em;
+      background: var(--color-gold);
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-left: 0.05em;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.7), 0 0 40px rgba(59, 130, 246, 0.3);
+      animation: glow-pulse 2.5s ease-in-out infinite;
+    }
+
+    .error-page__title {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: var(--color-text);
+    }
+
+    .error-page__text {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .error-page__actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .error-page__lang-sep {
+      width: 100%;
+      height: 1px;
+      background: var(--color-border);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .error-page__lang-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .error-page__lang-link {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .error-page__lang-link:hover { color: var(--color-gold); }
+
+    .error-page__mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 3rem;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link" id="skip-link-text">Skip to content / Zum Inhalt springen</a>
+
+  <main id="main" class="error-page">
+    <div class="error-page__grid" aria-hidden="true"></div>
+
+    <div class="error-page__content animate-on-scroll is-visible">
+      <div class="error-page__code" aria-hidden="true">
+        404<span class="error-page__dot"></span>
+      </div>
+
+      <h1 class="error-page__title">
+        <span class="txt-de">Seite nicht gefunden</span>
+        <span class="txt-en" hidden>Page not found</span>
+      </h1>
+      <p class="error-page__text">
+        <span class="txt-de">Die gesuchte Seite existiert nicht oder wurde verschoben.</span>
+        <span class="txt-en" hidden>The page you're looking for doesn't exist or has been moved.</span>
+      </p>
+
+      <div class="error-page__actions">
+        <a href="de/" class="btn btn--primary txt-de">Zur Startseite</a>
+        <a href="en/" class="btn btn--primary txt-en" hidden>Back to homepage</a>
+        <a href="de/kontakt.html" class="btn btn--ghost txt-de">Kontakt aufnehmen</a>
+        <a href="en/contact.html" class="btn btn--ghost txt-en" hidden>Get in touch</a>
+      </div>
+
+      <div class="error-page__lang-sep" aria-hidden="true"></div>
+      <div class="error-page__lang-links">
+        <a href="de/" class="error-page__lang-link" hreflang="de">🇩🇪 Zur deutschen Website</a>
+        <span aria-hidden="true" style="color: var(--color-border);">|</span>
+        <a href="en/" class="error-page__lang-link" hreflang="en">🇬🇧 English website</a>
+      </div>
+
+      <p class="error-page__mono">
+        error_code: 404 &nbsp;·&nbsp; path: <span id="error-path"></span>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Show current path
+    document.getElementById('error-path').textContent = window.location.pathname;
+
+    // Language detection — show DE or EN content
+    var lang = (navigator.language || navigator.userLanguage || 'de').split('-')[0].toLowerCase();
+    if (lang === 'en') {
+      document.getElementById('html-root').lang = 'en';
+      document.title = '404 – Page not found – Velori';
+      document.getElementById('skip-link-text').textContent = 'Skip to content';
+      document.querySelectorAll('.txt-de').forEach(function(el) { el.hidden = true; });
+      document.querySelectorAll('.txt-en').forEach(function(el) { el.hidden = false; });
+    }
+  </script>
+</body>
+</html>

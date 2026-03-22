@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About Us – Velori</title>
+  <meta name="description" content="The automation agency for the German Mittelstand. Learn who we are, what we stand for, and why we build exclusively on Microsoft 365.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://velori.de/en/about.html">
+  <meta property="og:title"       content="About Us – Velori">
+  <meta property="og:description" content="The automation agency for the German Mittelstand. Built on Microsoft 365, driven by results.">
+  <meta property="og:locale"      content="en_GB">
+  <meta property="og:image"       content="https://velori.de/assets/img/og-velori.jpg">
+
+  <link rel="canonical"    href="https://velori.de/en/about.html">
+  <link rel="alternate" hreflang="de"        href="https://velori.de/de/ueber-uns.html">
+  <link rel="alternate" hreflang="en"        href="https://velori.de/en/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://velori.de/de/ueber-uns.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"  href="../assets/css/styles.css">
+
+  <style>
+    /* ── Page Hero ─────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--header-height) + clamp(4rem, 7vw, 6rem));
+      padding-bottom: clamp(3rem, 5vw, 5rem);
+      overflow: hidden;
+      text-align: center;
+      margin-top: calc(-1 * var(--header-height));
+    }
+
+    .page-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,36,48,0.38) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,36,48,0.38) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Diagonal accent lines */
+    .page-hero__accent {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .page-hero__accent::before,
+    .page-hero__accent::after {
+      content: '';
+      position: absolute;
+      top: -20%; left: 50%;
+      width: 1px; height: 200%;
+      background: linear-gradient(to bottom,
+        transparent,
+        rgba(59,130,246,0.12) 40%,
+        rgba(59,130,246,0.12) 60%,
+        transparent
+      );
+    }
+
+    .page-hero__accent::before { transform: rotate(-15deg) translateX(-140px); }
+    .page-hero__accent::after  { transform: rotate(15deg)  translateX(140px);  }
+
+    .page-hero__inner { position: relative; z-index: 1; }
+
+    .page-hero__headline {
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      max-width: 22ch;
+      margin-inline: auto;
+      margin-bottom: var(--space-6);
+    }
+
+    .page-hero__sub {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      max-width: 54ch;
+      margin-inline: auto;
+    }
+
+    /* ── Story Section ───────────────────────────────────────── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+
+    .story-body p {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.85;
+      margin-bottom: var(--space-6);
+      max-width: 60ch;
+    }
+
+    .story-body p:last-child { margin-bottom: 0; }
+
+    .story-body strong {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .story-pullquote {
+      border-left: 2px solid var(--color-gold);
+      padding-left: var(--space-6);
+      margin: var(--space-8) 0;
+    }
+
+    .story-pullquote p {
+      font-size: var(--text-xl);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--color-text) !important;
+      margin: 0 !important;
+    }
+
+    .story-pullquote p em {
+      font-style: normal;
+      color: var(--color-gold);
+    }
+
+    /* Founder card */
+    .founder-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-7);
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-6));
+    }
+
+    .founder-card__avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-surface-2), var(--color-border));
+      border: 1px solid var(--color-border);
+      margin-bottom: var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .founder-card__name {
+      font-size: var(--text-base);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .founder-card__role {
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      color: var(--color-gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-5);
+    }
+
+    .founder-card__divider {
+      width: 100%;
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: var(--space-5);
+    }
+
+    .founder-card__fact {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .founder-card__fact svg {
+      flex-shrink: 0;
+      color: var(--color-gold);
+      margin-top: 2px;
+    }
+
+    /* ── Values ─────────────────────────────────────────────── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-5);
+    }
+
+    .value-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform var(--dur-base) var(--ease-standard),
+        border-color var(--dur-base) var(--ease-standard),
+        box-shadow var(--dur-base) var(--ease-standard);
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.25), transparent);
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-standard);
+    }
+
+    .value-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59,130,246,0.22);
+      box-shadow: var(--shadow-lg), 0 0 28px rgba(59,130,246,0.05);
+    }
+
+    .value-card:hover::before { opacity: 1; }
+
+    .value-card__number {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-gold);
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      margin-bottom: var(--space-4);
+      display: block;
+    }
+
+    .value-card__icon {
+      width: 40px; height: 40px;
+      color: var(--color-gold);
+      margin-bottom: var(--space-5);
+    }
+
+    .value-card__title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+    }
+
+    .value-card__sub {
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+
+    .value-card__desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.75;
+    }
+
+    /* ── Credentials ─────────────────────────────────────────── */
+    .ms-partner-badge {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8) var(--space-10);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-6);
+      margin-bottom: var(--space-10);
+    }
+
+    .ms-partner-badge__icon {
+      width: 48px; height: 48px;
+      color: var(--color-azure);
+    }
+
+    .ms-partner-badge__text strong {
+      display: block;
+      font-size: var(--text-base);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .ms-partner-badge__text span {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .cred-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+    }
+
+    .cred-card__icon {
+      width: 36px; height: 36px;
+      color: var(--color-azure);
+      margin-bottom: var(--space-4);
+    }
+
+    .cred-card__title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+
+    .cred-card__desc {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    .m365-native-box {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      margin-top: var(--space-10);
+    }
+
+    .m365-native-box__title {
+      font-size: var(--text-base);
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+    }
+
+    .m365-native-box__body {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      max-width: 72ch;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .founder-card { position: static; order: -1; max-width: 380px; }
+      .creds-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .ms-partner-badge { flex-direction: column; text-align: center; padding: var(--space-6); }
+      .creds-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="index.html" class="logo" aria-label="Velori – Back to homepage">
+        <span class="logo__wordmark">velori</span>
+        <span class="logo__mark" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav__list" role="list">
+          <li><a href="index.html"    class="nav__link">Home</a></li>
+          <li><a href="services.html" class="nav__link">Services</a></li>
+          <li><a href="about.html"    class="nav__link" aria-current="page">About</a></li>
+          <li><a href="contact.html"  class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang-toggle" aria-label="Select language" role="navigation">
+          <a href="../de/ueber-uns.html" data-lang="de" aria-label="Switch to German">DE</a>
+          <span class="lang-toggle__sep" aria-hidden="true">|</span>
+          <a href="about.html" class="active" data-lang="en" aria-label="English (active)" aria-current="true">EN</a>
+        </div>
+        <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" type="button">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-modal="true" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="index.html"    class="mobile-nav__link">Home</a></li>
+        <li><a href="services.html" class="mobile-nav__link">Services</a></li>
+        <li><a href="about.html"    class="mobile-nav__link" aria-current="page">About</a></li>
+        <li><a href="contact.html"  class="mobile-nav__link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav__footer">
+      <div class="lang-toggle">
+        <a href="../de/ueber-uns.html" data-lang="de">DE</a>
+        <span class="lang-toggle__sep" aria-hidden="true">|</span>
+        <a href="about.html" class="active" data-lang="en">EN</a>
+      </div>
+      <a href="contact.html" class="btn btn--primary btn--sm">Book a consultation</a>
+    </div>
+  </div>
+
+
+  <main id="main">
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGE HERO
+         ══════════════════════════════════════════════════════════ -->
+    <section class="page-hero" aria-labelledby="hero-heading">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="page-hero__accent" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <span class="eyebrow animate-on-scroll">About Velori</span>
+        <h1 id="hero-heading" class="page-hero__headline animate-on-scroll">
+          The automation agency for the German <span class="gradient-text">Mittelstand.</span>
+        </h1>
+        <p class="page-hero__sub animate-on-scroll">
+          We help medium-sized companies unlock the automation potential sitting inside
+          their Microsoft 365 licence — already paid for, largely unused.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         ORIGIN STORY
+         ══════════════════════════════════════════════════════════ -->
+    <section id="story" class="section" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="animate-on-scroll" style="margin-bottom: var(--space-10);">
+          <span class="eyebrow">Our story</span>
+          <h2 id="story-heading" class="section__title">Why we built Velori</h2>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-body animate-on-scroll">
+
+            <p>
+              The pattern kept repeating itself. Company after company was spending money on
+              third-party automation tools — Make.com, Zapier, custom integrations — while sitting
+              on an untapped powerhouse: their existing Microsoft 365 licence. <strong>Power Automate.
+              Copilot Studio. AI Builder.</strong> Tools already paid for, already available,
+              barely touched.
+            </p>
+
+            <div class="story-pullquote">
+              <p>
+                "Most businesses are paying for a Ferrari but driving it in
+                <em>first gear.</em>"
+              </p>
+            </div>
+
+            <p>
+              Velori was founded to fix that. Not to sell more software, not to lock clients into
+              proprietary platforms, but to help Mittelstand companies — the backbone of the German
+              economy — extract the value they're already paying Microsoft for every month.
+            </p>
+
+            <p>
+              We work exclusively within the Microsoft ecosystem. That means your data stays in
+              your tenant, your existing security policies apply automatically, and you never
+              create dependency on a vendor outside your control. What we build, you own — fully
+              documented, fully transferable.
+            </p>
+
+            <p>
+              <strong>Wissam Abboud</strong>, founder of Velori, brings years of experience
+              implementing Microsoft 365 and Power Platform solutions for DACH companies. The
+              mission is simple: measurable results, transparent pricing, and automation that
+              actually sticks.
+            </p>
+
+          </div>
+
+          <!-- Founder card -->
+          <div class="animate-on-scroll" style="transition-delay: 150ms;">
+            <div class="founder-card">
+              <div class="founder-card__avatar" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M6 28C6 22.477 10.477 18 16 18C21.523 18 26 22.477 26 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <p class="founder-card__name">Wissam Abboud</p>
+              <p class="founder-card__role">Founder &amp; Lead Consultant</p>
+              <div class="founder-card__divider"></div>
+              <div class="founder-card__fact">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4 6H10M4 8.5H7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                Microsoft Certified: Power Platform
+              </div>
+              <div class="founder-card__fact">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4.5V7L9 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                Based in Germany · DACH region
+              </div>
+              <div class="founder-card__fact">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5L9 5H13L9.5 7.5L10.5 11.5L7 9.5L3.5 11.5L4.5 7.5L1 5H5L7 1.5Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                Microsoft Partner Network
+              </div>
+              <div class="founder-card__fact">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2L10 5.5H13L10.5 7.5L11.5 11L7 8.5L2.5 11L3.5 7.5L1 5.5H4L7 2Z" fill="currentColor" opacity="0.15"/><path d="M7 2L10 5.5H13L10.5 7.5L11.5 11L7 8.5L2.5 11L3.5 7.5L1 5.5H4L7 2Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                German, English, Arabic
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         VALUES
+         ══════════════════════════════════════════════════════════ -->
+    <section id="values" class="section" aria-labelledby="values-heading">
+      <div class="container">
+
+        <div class="section__header animate-on-scroll">
+          <span class="eyebrow">What we stand for</span>
+          <h2 id="values-heading" class="section__title">Our principles</h2>
+          <p class="section__sub">
+            These aren't wall-poster values. They're the commitments we make to every client
+            before we write a single workflow.
+          </p>
+        </div>
+
+        <div class="values-grid stagger-children">
+
+          <div class="value-card animate-on-scroll">
+            <span class="value-card__number">01</span>
+            <div class="value-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 20L18 24L26 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Transparency</h3>
+            <p class="value-card__sub">Radically honest</p>
+            <p class="value-card__desc">
+              Fixed prices published on our website. Scope defined in writing before we start.
+              If something changes, we discuss it openly. You always know where you stand — no
+              surprises, no vague invoices.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll" style="transition-delay: 100ms;">
+            <span class="value-card__number">02</span>
+            <div class="value-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M10 30L20 10L30 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 24H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Results-First</h3>
+            <p class="value-card__sub">Measurable outcomes</p>
+            <p class="value-card__desc">
+              We define success metrics before we build. Our 90-day ROI guarantee isn't marketing —
+              it's how we hold ourselves accountable. If you don't see measurable results, we keep
+              working until you do.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll" style="transition-delay: 200ms;">
+            <span class="value-card__number">03</span>
+            <div class="value-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="14" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="26" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M20 14V26" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Partnership</h3>
+            <p class="value-card__sub">Long-term thinking</p>
+            <p class="value-card__desc">
+              We build for your independence, not our dependency. Everything we create is fully
+              documented. We train your team. When we're done, you should be able to run it
+              without us — though we hope you'll want us to keep improving it.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll" style="transition-delay: 300ms;">
+            <span class="value-card__number">04</span>
+            <div class="value-card__icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <path d="M20 8L26 12V20C26 24 23 27 20 29C17 27 14 24 14 20V12L20 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M17 20L19 22L23 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="value-card__title">Data Protection</h3>
+            <p class="value-card__sub">Privacy by design</p>
+            <p class="value-card__desc">
+              GDPR compliance isn't a checkbox — it's designed into every workflow from the start.
+              Because we build on Microsoft 365, your data stays in your tenant, subject to your
+              policies, under your control.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         CREDENTIALS
+         ══════════════════════════════════════════════════════════ -->
+    <section id="credentials" class="section" aria-labelledby="creds-heading">
+      <div class="container">
+
+        <div class="section__header animate-on-scroll">
+          <span class="eyebrow">Expertise &amp; Partnership</span>
+          <h2 id="creds-heading" class="section__title">Microsoft partnership &amp; credentials</h2>
+        </div>
+
+        <!-- Microsoft Partner badge -->
+        <div class="animate-on-scroll" style="margin-bottom: var(--space-10);">
+          <div class="ms-partner-badge">
+            <div class="ms-partner-badge__icon">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="18" height="18" rx="2" fill="#f25022"/>
+                <rect x="26" y="4" width="18" height="18" rx="2" fill="#7fba00"/>
+                <rect x="4" y="26" width="18" height="18" rx="2" fill="#00a4ef"/>
+                <rect x="26" y="26" width="18" height="18" rx="2" fill="#ffb900"/>
+              </svg>
+            </div>
+            <div class="ms-partner-badge__text">
+              <strong>Microsoft Partner Network</strong>
+              <span>Power Platform &amp; M365 specialisation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Credential cards -->
+        <div class="creds-grid stagger-children">
+
+          <div class="cred-card animate-on-scroll">
+            <div class="cred-card__icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M8 28V14L18 8L28 14V28L18 34L8 28Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M13 21L16 24L23 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="cred-card__title">Power Automate</h3>
+            <p class="cred-card__desc">
+              Expert-level workflow design — from simple approvals to complex multi-system
+              orchestration with AI-assisted decision steps.
+            </p>
+          </div>
+
+          <div class="cred-card animate-on-scroll" style="transition-delay: 100ms;">
+            <div class="cred-card__icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 22C14 19.791 15.791 18 18 18C20.209 18 22 19.791 22 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="18" cy="14" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3 class="cred-card__title">Copilot Studio</h3>
+            <p class="cred-card__desc">
+              Custom AI agents and conversational experiences built on Copilot Studio —
+              connected to your M365 data and business processes.
+            </p>
+          </div>
+
+          <div class="cred-card animate-on-scroll" style="transition-delay: 200ms;">
+            <div class="cred-card__icon">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="6" y="6" width="24" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 18H24M12 13H18M12 23H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="cred-card__title">Power Platform</h3>
+            <p class="cred-card__desc">
+              Full-stack Power Platform delivery: Power Automate, Power Apps, Power BI,
+              and Dataverse — all within your existing Microsoft tenant.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- What M365-native means -->
+        <div class="m365-native-box animate-on-scroll">
+          <h3 class="m365-native-box__title">What "100% Microsoft-native" means for you</h3>
+          <p class="m365-native-box__body">
+            Everything we build lives inside your existing Microsoft 365 tenant. Your data never
+            passes through a third-party service. Your IT security policies and conditional access
+            rules apply automatically. There are no additional vendor agreements to sign, no new
+            platforms to learn, and no vendor lock-in beyond Microsoft — which you've already chosen.
+            When we hand over a finished project, your internal IT team can support and extend it
+            using standard Microsoft tooling.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         CTA
+         ══════════════════════════════════════════════════════════ -->
+    <section id="cta" class="section" style="text-align:center;" aria-labelledby="cta-heading">
+      <div class="section-rule" aria-hidden="true"></div>
+      <div class="container" style="max-width: 560px;">
+        <div class="animate-on-scroll">
+          <span class="eyebrow">Get to know us</span>
+          <h2 id="cta-heading" class="text-3xl" style="margin-bottom: var(--space-4); margin-top: var(--space-3);">
+            Ready to start a conversation?
+          </h2>
+          <p class="text-muted" style="margin-bottom: var(--space-8); line-height: 1.7;">
+            Book a free 20-minute call. No sales pressure — just an honest look at what's possible
+            in your Microsoft 365 environment.
+          </p>
+          <a href="contact.html" class="btn btn--primary btn--lg">Book a free call</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer__top-rule" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <a href="index.html" class="logo footer__logo" aria-label="Velori – Homepage">
+            <span class="logo__wordmark">velori</span>
+            <span class="logo__mark" aria-hidden="true"></span>
+          </a>
+          <p class="footer__tagline">
+            AI-powered Microsoft 365 automation for the DACH Mittelstand.
+          </p>
+          <span class="badge footer__made-badge">Made in Germany 🇩🇪</span>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <p class="footer__nav-label">Navigation</p>
+          <ul role="list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__nav" aria-label="Legal links">
+          <p class="footer__nav-label">Legal</p>
+          <ul role="list">
+            <li><a href="legal.html">Legal Notice &amp; Privacy</a></li>
+            <li><a href="../de/impressum.html" hreflang="de">Impressum (DE)</a></li>
+          </ul>
+          <div class="lang-toggle" style="margin-top: var(--space-6);" aria-label="Language">
+            <a href="../de/ueber-uns.html" data-lang="de">DE</a>
+            <span class="lang-toggle__sep" aria-hidden="true">|</span>
+            <a href="about.html" class="active" data-lang="en">EN</a>
+          </div>
+        </nav>
+
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Velori. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>

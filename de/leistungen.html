@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Leistungen &amp; Preise – Velori</title>
+  <meta name="description" content="Klare Pakete. Feste Preise. Kein Rätselraten. Fünf Automatisierungs-Pakete für den deutschen Mittelstand — von €1.900 bis zur vollständigen Copilot-Transformation.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://velori.de/de/leistungen.html">
+  <meta property="og:title"       content="Leistungen & Preise – Velori">
+  <meta property="og:description" content="Fünf transparente Automatisierungs-Pakete für den Mittelstand. Festpreise, keine Überraschungen.">
+  <meta property="og:locale"      content="de_DE">
+  <meta property="og:image"       content="https://velori.de/assets/img/og-velori.jpg">
+
+  <link rel="canonical"    href="https://velori.de/de/leistungen.html">
+  <link rel="alternate" hreflang="de"        href="https://velori.de/de/leistungen.html">
+  <link rel="alternate" hreflang="en"        href="https://velori.de/en/services.html">
+  <link rel="alternate" hreflang="x-default" href="https://velori.de/de/leistungen.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"  href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Velori Automatisierungs-Pakete",
+    "url": "https://velori.de/de/leistungen.html",
+    "itemListElement": [
+      { "@type": "Offer", "position": 1, "name": "AI Readiness Audit",      "price": "1900", "priceCurrency": "EUR" },
+      { "@type": "Offer", "position": 2, "name": "Quick Win Sprint",         "price": "4900", "priceCurrency": "EUR" },
+      { "@type": "Offer", "position": 3, "name": "Automation Launchpad",     "price": "12500","priceCurrency": "EUR" },
+      { "@type": "Offer", "position": 4, "name": "Copilot Transformation",   "price": "28000","priceCurrency": "EUR" },
+      { "@type": "Offer", "position": 5, "name": "AI Operations Retainer",   "price": "2500", "priceCurrency": "EUR" }
+    ]
+  }
+  </script>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE-SPECIFIC STYLES
+       ══════════════════════════════════════════════════════════ -->
+  <style>
+
+    /* ── Page Hero ─────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      padding-top: calc(var(--header-height) + clamp(4rem, 7vw, 6rem));
+      padding-bottom: clamp(3rem, 5vw, 5rem);
+      overflow: hidden;
+      text-align: center;
+      /* Bleed behind transparent header */
+      margin-top: calc(-1 * var(--header-height));
+    }
+
+    .page-hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30, 36, 48, 0.38) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 36, 48, 0.38) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 0%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Decorative gold horizontal beam behind headline */
+    .page-hero__beam {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40%;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(59, 130, 246, 0.25) 30%,
+        rgba(59, 130, 246, 0.25) 70%,
+        transparent
+      );
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .page-hero__beam::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 7px;
+      background: radial-gradient(ellipse, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+      filter: blur(4px);
+    }
+
+    .page-hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-hero__headline {
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      max-width: 18ch;
+      margin-inline: auto;
+      margin-bottom: var(--space-6);
+    }
+
+    /* Each sentence on its own visual line */
+    .page-hero__headline span {
+      display: block;
+    }
+
+    .page-hero__headline .hl-gold {
+      color: var(--color-gold);
+    }
+
+    .page-hero__sub {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      max-width: 54ch;
+      margin-inline: auto;
+    }
+
+    /* ── Pricing Section ────────────────────────────────────── */
+    .pricing-section {
+      /* Use wider container for cards */
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-5);
+      align-items: start; /* featured card can rise above */
+    }
+
+    /* ── Individual Pricing Card ────────────────────────────── */
+    .pc {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-7) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      overflow: visible;
+      transition:
+        transform var(--dur-base) var(--ease-standard),
+        border-color var(--dur-base) var(--ease-standard),
+        box-shadow var(--dur-base) var(--ease-standard);
+    }
+
+    /* Subtle inner top highlight */
+    .pc::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      background: linear-gradient(90deg,
+        transparent, rgba(255,255,255,0.05), transparent
+      );
+      transition: opacity var(--dur-base) var(--ease-standard);
+    }
+
+    .pc:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.22);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 32px rgba(59,130,246,0.06);
+    }
+
+    /* ── Featured card ──────────────────────────────────────── */
+    .pc--featured {
+      border-color: var(--color-gold);
+      box-shadow: var(--shadow-gold);
+      background: linear-gradient(
+        170deg,
+        rgba(59, 130, 246, 0.06) 0%,
+        var(--color-surface) 45%
+      );
+      /* Pull up to visually "pop" above siblings */
+      margin-top: -16px;
+    }
+
+    .pc--featured::before {
+      background: linear-gradient(90deg,
+        transparent 10%, var(--color-gold) 50%, transparent 90%
+      );
+      opacity: 0.35;
+    }
+
+    .pc--featured:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold), 0 16px 48px rgba(0,0,0,0.5);
+    }
+
+    /* Popular badge */
+    .pc__popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-gold);
+      color: var(--color-void);
+      font-size: 0.6rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.8rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.5);
+    }
+
+    /* ── Card inner parts ───────────────────────────────────── */
+    .pc__tag {
+      font-size: 0.625rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+      line-height: 1;
+    }
+
+    .pc--featured .pc__tag { color: var(--color-gold); }
+
+    .pc__name {
+      font-size: var(--text-base);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: var(--space-5);
+    }
+
+    /* Price block */
+    .pc__price-block {
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pc__price {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--color-gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .pc__price-prefix {
+      font-size: 0.75em;
+      vertical-align: top;
+      margin-top: 0.15em;
+      display: inline-block;
+      font-weight: 400;
+    }
+
+    .pc__duration {
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      color: var(--color-text-muted);
+      margin-top: var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .pc__duration::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 1px;
+      background: var(--color-border);
+      flex-shrink: 0;
+    }
+
+    /* Inclusions list */
+    .pc__features {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .pc__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .pc__check {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 0.05em;
+      color: var(--color-roi-green);
+    }
+
+    .pc--featured .pc__check {
+      color: var(--color-gold);
+    }
+
+    /* CTA at bottom */
+    .pc__cta {
+      margin-top: auto;
+    }
+
+    .pc__cta .btn {
+      width: 100%;
+      justify-content: center;
+      font-size: var(--text-xs);
+      padding: 0.75rem 1rem;
+    }
+
+    /* ── Universal Inclusions Grid ─────────────────────────── */
+    .inclusions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .inclusion-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      transition:
+        border-color var(--dur-base) var(--ease-standard),
+        transform var(--dur-base) var(--ease-standard);
+    }
+
+    .inclusion-item:hover {
+      border-color: rgba(59, 130, 246, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .inclusion-item__icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      color: var(--color-gold);
+      background: var(--color-gold-glow);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .inclusion-item__body {
+      flex: 1;
+    }
+
+    .inclusion-item__title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+      letter-spacing: -0.01em;
+    }
+
+    .inclusion-item__desc {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      max-width: none;
+    }
+
+    /* ── FAQ ────────────────────────────────────────────────── */
+    .faq-container {
+      max-width: 780px;
+      margin-inline: auto;
+    }
+
+    /* ── Bottom CTA ─────────────────────────────────────────── */
+    .bottom-cta {
+      text-align: center;
+      background: var(--color-surface);
+    }
+
+    .bottom-cta__headline {
+      font-size: var(--text-3xl);
+      max-width: 24ch;
+      margin-inline: auto;
+      margin-bottom: var(--space-4);
+    }
+
+    .bottom-cta__sub {
+      color: var(--color-text-muted);
+      margin-inline: auto;
+      margin-bottom: var(--space-8);
+      max-width: 44ch;
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (max-width: 1200px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto auto;
+      }
+
+      /* On medium screens: Audit + Sprint + Launchpad on row 1,
+         Transformation + Retainer on row 2 centred */
+      .pc--featured {
+        margin-top: 0; /* remove the pull-up on medium screens */
+      }
+    }
+
+    @media (max-width: 900px) {
+      .inclusions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .inclusions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      /* Horizontal scroll for pricing cards on small phones */
+      .pricing-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: var(--space-4);
+        padding-bottom: var(--space-4);
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .pricing-grid::-webkit-scrollbar { display: none; }
+
+      .pc {
+        scroll-snap-align: start;
+        min-width: 260px;
+        flex-shrink: 0;
+      }
+
+      .pc--featured { margin-top: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER — "Leistungen" is active
+       ════════════════════════════════════════════════════════ -->
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="index.html" class="logo" aria-label="Velori – Zur Startseite">
+        <span class="logo__wordmark">velori</span>
+        <span class="logo__mark" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" aria-label="Hauptnavigation">
+        <ul class="nav__list" role="list">
+          <li><a href="index.html"      class="nav__link">Startseite</a></li>
+          <li><a href="leistungen.html" class="nav__link" aria-current="page">Leistungen</a></li>
+          <li><a href="ueber-uns.html"  class="nav__link">Über uns</a></li>
+          <li><a href="kontakt.html"    class="nav__link">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__right">
+        <div class="lang-toggle" aria-label="Sprache wählen" role="navigation">
+          <a href="leistungen.html" class="active" data-lang="de" aria-label="Deutsch (aktiv)" aria-current="true">DE</a>
+          <span class="lang-toggle__sep" aria-hidden="true">|</span>
+          <a href="../en/services.html" data-lang="en" aria-label="Switch to English">EN</a>
+        </div>
+        <button class="hamburger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav" type="button">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div id="mobile-nav" class="mobile-nav" role="dialog" aria-label="Mobilnavigation" aria-modal="true" aria-hidden="true">
+    <nav aria-label="Mobilnavigation">
+      <ul class="mobile-nav__list" role="list">
+        <li><a href="index.html"      class="mobile-nav__link">Startseite</a></li>
+        <li><a href="leistungen.html" class="mobile-nav__link" aria-current="page">Leistungen</a></li>
+        <li><a href="ueber-uns.html"  class="mobile-nav__link">Über uns</a></li>
+        <li><a href="kontakt.html"    class="mobile-nav__link">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav__footer">
+      <div class="lang-toggle">
+        <a href="leistungen.html" class="active" data-lang="de">DE</a>
+        <span class="lang-toggle__sep" aria-hidden="true">|</span>
+        <a href="../en/services.html" data-lang="en">EN</a>
+      </div>
+      <a href="kontakt.html" class="btn btn--primary btn--sm">Beratung buchen</a>
+    </div>
+  </div>
+
+
+  <main id="main">
+
+    <!-- ══════════════════════════════════════════════════════
+         S1 — PAGE HERO
+         ══════════════════════════════════════════════════════ -->
+    <section class="page-hero" aria-labelledby="hero-heading">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="page-hero__beam" aria-hidden="true"></div>
+
+      <div class="container page-hero__inner">
+        <div class="animate-on-scroll" style="animation-delay: 0.1s;">
+          <span class="eyebrow" style="margin-bottom: var(--space-5);">Leistungen &amp; Preise</span>
+        </div>
+
+        <h1 id="hero-heading" class="page-hero__headline animate-on-scroll" style="animation-delay: 0.2s;">
+          <span>Klare Pakete.</span>
+          <span>Feste Preise.</span>
+          <span class="gradient-text">Kein Rätselraten.</span>
+        </h1>
+
+        <p class="page-hero__sub animate-on-scroll" style="animation-delay: 0.35s;">
+          Alle Preise sind Endpreise. Keine versteckten Kosten,
+          kein Kleingedrucktes. Und auf jedem Paket:
+          eine <strong style="color: var(--color-text); font-weight: 600;">90-Tage-ROI-Garantie</strong>.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         S2 — PRICING CARDS
+         ══════════════════════════════════════════════════════ -->
+    <section id="preise" class="section pricing-section" aria-labelledby="pricing-heading">
+      <div class="container container--wide">
+
+        <div class="animate-on-scroll" style="text-align: center; margin-bottom: clamp(2.5rem, 4vw, 3.5rem);">
+          <span class="eyebrow">Pakete im Überblick</span>
+          <h2 id="pricing-heading" class="text-3xl" style="margin-top: var(--space-2);">
+            Wählen Sie Ihren Einstieg.
+          </h2>
+        </div>
+
+        <div class="pricing-grid stagger-children" role="list">
+
+          <!-- ── CARD 1: AI Readiness Audit ──────────────────── -->
+          <article class="pc" role="listitem" aria-label="AI Readiness Audit — €1.900">
+            <span class="pc__tag">Einstieg</span>
+            <h3 class="pc__name">AI Readiness Audit</h3>
+
+            <div class="pc__price-block">
+              <span class="pc__price">
+                <span class="pc__price-prefix">€</span>1.900
+              </span>
+              <span class="pc__duration">1 Woche · Festpreis</span>
+            </div>
+
+            <ul class="pc__features" role="list" aria-label="Leistungsumfang">
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Vollständiger M365-Umgebungs-Scan</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Automatisierungspotenziale kartiert</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priorisierte ROI-Roadmap</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Executive Summary &amp; Präsentation</span>
+              </li>
+            </ul>
+
+            <div class="pc__cta">
+              <a href="kontakt.html" class="btn btn--ghost">Audit buchen</a>
+            </div>
+          </article>
+
+          <!-- ── CARD 2: Quick Win Sprint ─────────────────────── -->
+          <article class="pc" role="listitem" aria-label="Quick Win Sprint — €4.900">
+            <span class="pc__tag">Schneller Erfolg</span>
+            <h3 class="pc__name">Quick Win Sprint</h3>
+
+            <div class="pc__price-block">
+              <span class="pc__price">
+                <span class="pc__price-prefix">€</span>4.900
+              </span>
+              <span class="pc__duration">4 Wochen · Festpreis</span>
+            </div>
+
+            <ul class="pc__features" role="list" aria-label="Leistungsumfang">
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>1 vollständig automatisierter Workflow</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Power Automate Implementierung</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Testing, Doku &amp; Übergabe</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>30 Tage Post-Launch-Support</span>
+              </li>
+            </ul>
+
+            <div class="pc__cta">
+              <a href="kontakt.html" class="btn btn--ghost">Sprint starten</a>
+            </div>
+          </article>
+
+          <!-- ── CARD 3: Automation Launchpad (FEATURED) ────── -->
+          <article class="pc pc--featured" role="listitem" aria-label="Automation Launchpad — €12.500 — Beliebtestes Paket">
+            <span class="pc__popular" aria-label="Beliebtestes Paket">★&ensp;Beliebtestes Paket</span>
+            <span class="pc__tag">Empfohlen</span>
+            <h3 class="pc__name">Automation Launchpad</h3>
+
+            <div class="pc__price-block" style="border-color: rgba(59,130,246,0.2);">
+              <span class="pc__price">
+                <span class="pc__price-prefix">€</span>12.500
+              </span>
+              <span class="pc__duration" style="color: rgba(59,130,246,0.65);">6–8 Wochen · Festpreis</span>
+            </div>
+
+            <ul class="pc__features" role="list" aria-label="Leistungsumfang">
+              <li class="pc__feature" style="color: var(--color-text);">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>5 vollständig automatisierte Workflows</span>
+              </li>
+              <li class="pc__feature" style="color: var(--color-text);">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Copilot Studio Integration</span>
+              </li>
+              <li class="pc__feature" style="color: var(--color-text);">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Mitarbeiter-Onboarding &amp; Schulung</span>
+              </li>
+              <li class="pc__feature" style="color: var(--color-text);">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>60 Tage Support &amp; Optimierung</span>
+              </li>
+              <li class="pc__feature" style="color: var(--color-text);">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Detaillierter ROI-Report</span>
+              </li>
+            </ul>
+
+            <div class="pc__cta">
+              <a href="kontakt.html" class="btn btn--primary">Jetzt starten</a>
+            </div>
+          </article>
+
+          <!-- ── CARD 4: Copilot Transformation ──────────────── -->
+          <article class="pc" role="listitem" aria-label="Copilot Transformation — €28.000">
+            <span class="pc__tag">Enterprise</span>
+            <h3 class="pc__name">Copilot Transformation</h3>
+
+            <div class="pc__price-block">
+              <span class="pc__price">
+                <span class="pc__price-prefix">€</span>28.000
+              </span>
+              <span class="pc__duration">12 Wochen · Festpreis</span>
+            </div>
+
+            <ul class="pc__features" role="list" aria-label="Leistungsumfang">
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Vollständiger M365 Copilot Rollout</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Maßgeschneiderte KI-Agenten</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Change Management &amp; Prozessbegleitung</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Training-Workshops für alle Teams</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>90 Tage Managed Support</span>
+              </li>
+            </ul>
+
+            <div class="pc__cta">
+              <a href="kontakt.html" class="btn btn--ghost">Beratung anfragen</a>
+            </div>
+          </article>
+
+          <!-- ── CARD 5: AI Operations Retainer ──────────────── -->
+          <article class="pc" role="listitem" aria-label="AI Operations Retainer — ab €2.500/Monat">
+            <span class="pc__tag">Managed Service</span>
+            <h3 class="pc__name">AI Operations Retainer</h3>
+
+            <div class="pc__price-block">
+              <span class="pc__price" style="font-size: clamp(1.25rem, 2vw, 1.6rem);">
+                <span class="pc__price-prefix" style="font-size: 0.7em; font-weight: 400; color: var(--color-text-muted); margin-right: 2px;">ab</span>
+                <span class="pc__price-prefix">€</span>2.500
+              </span>
+              <span class="pc__duration">pro Monat · laufend</span>
+            </div>
+
+            <ul class="pc__features" role="list" aria-label="Leistungsumfang">
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Kontinuierliches Monitoring</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Monatliche Optimierungssprints</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Neue Workflow-Entwicklung</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Priority Support &amp; SLA</span>
+              </li>
+              <li class="pc__feature">
+                <svg class="pc__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Quartalsweise Business Reviews</span>
+              </li>
+            </ul>
+
+            <div class="pc__cta">
+              <a href="kontakt.html" class="btn btn--ghost">Retainer anfragen</a>
+            </div>
+          </article>
+
+        </div><!-- /.pricing-grid -->
+
+        <!-- Disclaimer note -->
+        <p class="animate-on-scroll" style="text-align:center; color:var(--color-text-muted); font-size:var(--text-xs); font-family:var(--font-mono); margin-top:var(--space-8); opacity:0.6;">
+          Alle Preise zzgl. gesetzlicher Mehrwertsteuer. Festpreise — keine Nachforderungen.
+        </p>
+
+      </div>
+    </section>
+
+    <div class="container container--wide"><hr class="divider divider--section" role="presentation"></div>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         S3 — WHAT'S INCLUDED IN EVERY PACKAGE
+         ══════════════════════════════════════════════════════ -->
+    <section id="inklusive" class="section" aria-labelledby="incl-heading">
+      <div class="container">
+
+        <div class="animate-on-scroll" style="text-align:center; margin-bottom:clamp(2rem,4vw,3.5rem); max-width:600px; margin-inline:auto;">
+          <span class="eyebrow">In jedem Paket inklusive</span>
+          <h2 id="incl-heading" class="text-3xl" style="margin-top:var(--space-2); margin-bottom:var(--space-4);">
+            Compliance und Qualität<br>ab Werk.
+          </h2>
+          <p class="text-muted" style="max-width:46ch; margin-inline:auto;">
+            Keine dieser Leistungen ist ein Add-on oder Aufpreis —
+            sie sind Bestandteil jedes Projekts.
+          </p>
+        </div>
+
+        <div class="inclusions-grid stagger-children">
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Shield -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2L17 5V10C17 14 13.5 17 10 19C6.5 17 3 14 3 10V5L10 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">DSGVO-Konformität</p>
+              <p class="inclusion-item__desc">Alle Workflows entsprechen der DSGVO. Datenverarbeitung bleibt in Ihrer M365-Umgebung.</p>
+            </div>
+          </div>
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Document check -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="2" width="14" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="15" cy="14" r="4" fill="var(--color-void)" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M13.3 14l1.2 1.2 2.2-2.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">EU AI Act Dokumentation</p>
+              <p class="inclusion-item__desc">Vollständige Dokumentation nach EU AI Act — prüffähig und bereit für Compliance-Audits.</p>
+            </div>
+          </div>
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Grid (Microsoft native) -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2.5" y="2.5" width="6.5" height="6.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="11" y="2.5" width="6.5" height="6.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="2.5" y="11" width="6.5" height="6.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="11" y="11" width="6.5" height="6.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">100% Microsoft-nativ</p>
+              <p class="inclusion-item__desc">Kein externes Tool, kein Vendor Lock-in. Alles läuft auf Ihrer bestehenden M365-Lizenz.</p>
+            </div>
+          </div>
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Person -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M3 17.5C3 14 6 11.5 10 11.5S17 14 17 17.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">Dedizierter Projektmanager</p>
+              <p class="inclusion-item__desc">Eine feste Ansprechperson vom ersten Meeting bis zur Übergabe — keine anonymen Ticket-Systeme.</p>
+            </div>
+          </div>
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Book/docs -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 3h9a2 2 0 012 2v11a2 2 0 01-2 2H4a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M7 7h5M7 10h5M7 13h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M15 3v13" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">Vollständige Dokumentation</p>
+              <p class="inclusion-item__desc">Jeder Workflow wird technisch und prozessual dokumentiert — verständlich für Ihr Team.</p>
+            </div>
+          </div>
+
+          <div class="inclusion-item">
+            <div class="inclusion-item__icon" aria-hidden="true">
+              <!-- Transfer/arrows -->
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 7h12M13 4l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 13H4M7 10l-3 3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="inclusion-item__body">
+              <p class="inclusion-item__title">Wissenstransfer</p>
+              <p class="inclusion-item__desc">Ihr Team wird befähigt, die Automatisierungen selbst zu verstehen, zu überwachen und zu erweitern.</p>
+            </div>
+          </div>
+
+        </div><!-- /.inclusions-grid -->
+      </div>
+    </section>
+
+    <div class="container"><hr class="divider divider--section" role="presentation"></div>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         S4 — FAQ ACCORDION
+         ══════════════════════════════════════════════════════ -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+
+        <div class="animate-on-scroll" style="text-align:center; margin-bottom:clamp(2rem,4vw,3.5rem);">
+          <span class="eyebrow">Häufige Fragen</span>
+          <h2 id="faq-heading" class="text-3xl" style="margin-top:var(--space-2);">Fragen &amp; Antworten.</h2>
+        </div>
+
+        <div class="faq-container animate-on-scroll">
+          <div class="accordion" role="list">
+
+            <!-- Q1 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Was ist in den Festpreisen enthalten?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Der Festpreis umfasst alle im Paket beschriebenen Leistungen — inklusive DSGVO-Dokumentation, EU AI Act Compliance, Projektmanagement, technischer Dokumentation und Wissenstransfer. Es gibt keine versteckten Kosten, keine Stundensätze und keine Überraschungsrechnungen. Was Sie sehen, ist was Sie bezahlen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Wie schnell sehe ich erste Ergebnisse?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Beim Quick Win Sprint haben Sie nach 4 Wochen einen produktiven, vollautomatisierten Workflow im Einsatz. Beim Automation Launchpad arbeiten die ersten Workflows bereits nach 2–3 Wochen — wir entwickeln iterativ, nicht am Ende. Der AI Readiness Audit liefert innerhalb einer Woche eine klare Roadmap mit konkreten Potenzialen und ROI-Schätzungen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Wie funktioniert die 90-Tage-ROI-Garantie genau?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Zu Projektbeginn definieren wir gemeinsam messbare Erfolgskriterien — zum Beispiel eingesparte Arbeitsstunden pro Monat, Fehlerquoten oder Prozesszeiten. Werden diese Ziele innerhalb von 90 Tagen nach Go-Live nicht erreicht, arbeiten wir ohne zusätzliche Kosten weiter, bis wir es tun. Das Risiko liegt bei uns, nicht bei Ihnen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Welches Microsoft 365 Abonnement wird benötigt?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Für Power Automate-Workflows genügt Microsoft 365 Business Standard. Für Copilot Studio und KI-Agenten empfehlen wir Microsoft 365 Business Premium oder E3/E5. Wir prüfen Ihr aktuelles Abonnement im Rahmen des Projektstarts und empfehlen bei Bedarf ein Upgrade — Sie kaufen nur, was Sie wirklich brauchen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Was passiert nach Abschluss des Projekts?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Je nach Paket erhalten Sie 30 bis 90 Tage Post-Launch-Support inklusive. Nach diesem Zeitraum haben Sie drei Optionen: Ihr Team betreibt die Workflows eigenständig mit unserer Dokumentation, Sie wechseln zum AI Operations Retainer für laufende Betreuung, oder Sie beauftragen uns für das nächste Automatisierungsprojekt. Kein Zwang, keine automatischen Verlängerungen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Ich bin kein technischer Experte — ist das ein Problem?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Nein — das ist sogar der Regelfall. Sie beschreiben uns den Prozess so, wie er heute abläuft. Wir übersetzen das in Automatisierungslogik, bauen die Workflows und erklären das Ergebnis in verständlicher Sprache. Technisches Vorwissen ist nicht erforderlich. Was wir brauchen: Ihre Zeit für 2–3 kurze Abstimmungsgespräche pro Sprint.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Können wir mit einem kleineren Paket starten und später upgraden?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Ja — und das ist oft der sinnvollste Weg. Viele Kunden starten mit dem AI Readiness Audit (1 Woche), um belastbare Zahlen für interne Entscheidungen zu haben. Danach folgt ein Quick Win Sprint als Proof of Concept, bevor das Budget für den Automation Launchpad freigegeben wird. Jedes Paket baut auf dem vorherigen auf.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="accordion__item" role="listitem">
+              <button class="accordion__trigger" aria-expanded="false" type="button">
+                Was wenn unsere Anforderungen keinem Paket entsprechen?
+                <svg class="accordion__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="accordion__content">
+                <div class="accordion__body">
+                  <p>Buchen Sie eine kostenlose Erstberatung (20 Minuten). In den meisten Fällen lassen sich Pakete anpassen oder kombinieren. Wenn Ihr Projekt wirklich außerhalb unseres Standards liegt, sagen wir das ehrlich und empfehlen Ihnen, wen Sie stattdessen ansprechen sollten. Zeitverschwendung hilft niemandem.</p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /.accordion -->
+        </div><!-- /.faq-container -->
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════════════════════════
+         S5 — BOTTOM CTA
+         ══════════════════════════════════════════════════════ -->
+    <section id="cta" class="section bottom-cta accent-line-top" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="animate-on-scroll">
+          <span class="eyebrow" style="display:block; margin-bottom:var(--space-5);">Persönliche Beratung</span>
+          <h2 id="cta-heading" class="bottom-cta__headline text-balance">
+            Nicht sicher, welches Paket passt?<br>
+            Lassen Sie uns sprechen.
+          </h2>
+          <p class="bottom-cta__sub">
+            In einem kostenlosen 20-Minuten-Gespräch analysieren wir gemeinsam
+            Ihre Situation und empfehlen den besten Einstieg — ohne Druck, ohne Verkaufsgespräch.
+          </p>
+          <div style="display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap;">
+            <a href="kontakt.html" class="btn btn--primary btn--lg">
+              Kostenlose Erstberatung buchen
+            </a>
+            <a href="index.html#warum-velori" class="btn btn--ghost btn--lg">
+              Warum Velori?
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </main><!-- /#main -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="logo" aria-label="Velori – Zur Startseite">
+          <span class="logo__wordmark">velori</span>
+          <span class="logo__mark" aria-hidden="true"></span>
+        </a>
+        <p>KI-gestützte Workflows auf Ihrer bestehenden Microsoft&#8209;365&#8209;Infrastruktur — für Unternehmen mit 50–500 Mitarbeitern im DACH-Raum.</p>
+      </div>
+      <div>
+        <p class="footer__col-title">Navigation</p>
+        <ul class="footer__links" role="list">
+          <li><a href="index.html"      class="footer__link">Startseite</a></li>
+          <li><a href="leistungen.html" class="footer__link">Leistungen &amp; Preise</a></li>
+          <li><a href="ueber-uns.html"  class="footer__link">Über uns</a></li>
+          <li><a href="kontakt.html"    class="footer__link">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-title">Rechtliches</p>
+        <ul class="footer__links" role="list">
+          <li><a href="impressum.html"             class="footer__link">Impressum</a></li>
+          <li><a href="impressum.html#datenschutz" class="footer__link">Datenschutzerklärung</a></li>
+          <li><a href="impressum.html#cookies"     class="footer__link">Cookie-Richtlinie</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2026 Velori. Alle Rechte vorbehalten.</p>
+      <div class="flex items-center gap-4">
+        <span class="badge" aria-label="Standort: Deutschland">Made in Germany&nbsp;🇩🇪</span>
+        <div class="lang-toggle" aria-label="Sprache wählen">
+          <a href="leistungen.html" class="active" data-lang="de">DE</a>
+          <span class="lang-toggle__sep" aria-hidden="true">|</span>
+          <a href="../en/services.html" data-lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+</html>
